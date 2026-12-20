@@ -20,3 +20,41 @@ if (menuButton && navigation) {
     });
   });
 }
+
+
+
+/* BOLT v0.3 — scroll reveal */
+(() => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const targets = document.querySelectorAll(
+    ".hero-copy, .hero-art, .hero-bottom, .intro-grid, .section-heading, .feature-card, .philosophy-grid, .download-panel, .community-inner"
+  );
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    targets.forEach((element) => element.classList.add("is-visible"));
+    return;
+  }
+
+  targets.forEach((element) => {
+    element.classList.add("reveal-on-scroll");
+
+    if (element.classList.contains("feature-card")) {
+      const cards = [...element.parentElement.querySelectorAll(".feature-card")];
+      element.style.setProperty("--reveal-delay", `${cards.indexOf(element) * 110}ms`);
+    }
+  });
+
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -45px 0px"
+  });
+
+  targets.forEach((element) => observer.observe(element));
+})();

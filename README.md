@@ -32,3 +32,10 @@ Then visit `http://localhost:8000`.
 
 ## Project status
 This is an early website prototype. BOLT Linux is not yet a released operating system.
+
+
+## v0.3 — Scroll reveal
+- Added progressive section reveals while scrolling.
+- Elements fade in, sharpen from a soft blur, and move gently upward.
+- Feature cards reveal with a staggered delay.
+- Respects the user's reduced-motion accessibility preference.

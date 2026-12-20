@@ -234,3 +234,34 @@ h2 { font-size: clamp(40px, 5vw, 62px); margin-bottom: 24px; }
     transform: none !important;
   }
 }
+
+
+/* BOLT v0.3 — scroll reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(28px);
+  transition:
+    opacity 850ms cubic-bezier(.2,.7,.2,1),
+    transform 850ms cubic-bezier(.2,.7,.2,1),
+    filter 850ms cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
